@@ -76,7 +76,7 @@
       quizzes.forEach(function (q) {
         var a = document.createElement('a');
         a.className = 'card';
-        a.href = 'quiz.html?id=' + encodeURIComponent(q.id);
+        a.href = (typeof q.page === 'string' && /^[a-z0-9-]+\.html$/.test(q.page)) ? q.page : 'quiz.html?id=' + encodeURIComponent(q.id);
 
         var h = document.createElement('h2');
         h.textContent = q.title;

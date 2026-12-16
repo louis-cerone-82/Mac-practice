@@ -1,0 +1,20 @@
+{
+ "quizzes": [
+  {
+   "id": "math-exponents",
+   "page": "math-exponents.html",
+   "subject": "Math",
+   "title": "Exponents & expressions",
+   "description": "Exponents, powers of ten, and writing expressions from words and word problems. New questions every time, with a skill report at the end.",
+   "questionCount": 18
+  },
+  {
+   "id": "history-colonies",
+   "page": "history-colonies.html",
+   "subject": "History",
+   "title": "Early English colonies",
+   "description": "Roanoke, Jamestown, Plymouth, Massachusetts Bay, Native peoples, and why England started colonies. Shuffled every time, with a topic report at the end.",
+   "questionCount": 18
+  }
+ ]
+}

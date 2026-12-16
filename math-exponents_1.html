@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exponents and expressions quiz prep</title>
+<meta name="claude:search" content="An interactive math practice quiz for fifth graders on exponents, powers of ten and writing variable expressions from words and word problems. Students type answers, get instant feedback with explanations, and finish with a skill-by-skill report showing which topics are mastered and which need more practice. Fresh questions are generated every time, like an IXL-style practice set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#0d1430);--card:light-dark(#fff,#16204a);--ink:light-dark(#121a33,#eef2ff);--mute:light-dark(#56607e,#a9b3d6);--blue:light-dark(#1f4fd8,#7ea0ff);--band:light-dark(#1f4fd8,#12205c);--coral:light-dark(#e8452a,#ff7a5f);--ok:light-dark(#11804a,#4fd38f);--okbg:light-dark(#e3f7ec,#123b2a);--bad:light-dark(#c42d1b,#ff8a78);--badbg:light-dark(#fde8e4,#4a1d18);--warn:light-dark(#b26a00,#ffc15c);--warnbg:light-dark(#fff3dc,#3d2c0c);--line:light-dark(#d9e0f5,#2a3870)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:22px 16px 26px}
+header .in{max-width:860px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(28px,5vw,42px)}
+header p{margin:6px 0 0;opacity:.9;font-size:16px}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(40px,8vw,64px);font-weight:700;letter-spacing:-1px;opacity:.95}
+.big sup{font-size:.5em}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-weight:800;background:var(--blue);color:#fff}
+.btn.alt{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.coral{background:var(--coral)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.sk{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.sk b{font-size:16px}.sk small{color:var(--mute);font-size:14px}
+.sk .btn{margin-top:auto;min-height:44px;padding:8px 12px;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-bad{background:var(--badbg);color:var(--bad)}.t-new{background:var(--bg);color:var(--mute)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.tips{display:grid;gap:10px;margin-top:8px}.tips div{border-left:4px solid var(--blue);padding:4px 12px;background:var(--bg);border-radius:0 10px 10px 0}
+</style>
+
+<header><div class="in"><div><a href="index.html" style="color:#fff;font-weight:800;text-decoration:none;display:inline-block;min-height:44px;padding-top:4px">← All quizzes</a><h1 id="hdr">Exponents &amp; expressions</h1><p id="sub">Practice for McCallum's math quiz · fresh questions every time</p></div><div class="big" aria-hidden="true">10<sup>?</sup></div></div></header>
+
+<main id="app"></main>
+
+<style>
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:14px;font-weight:700}
+.q{font-size:20px;margin:6px 0 4px}
+.disp{font-family:Fredoka,sans-serif;font-size:30px;margin:14px 0;overflow-wrap:anywhere}
+.disp sup{font-size:.55em}
+.ans{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin:14px 0}
+.ans input{font-size:22px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:52px}
+.ans input:focus{border-color:var(--blue)}
+.w-num{width:200px}.w-expr{width:min(100%,320px)}
+.pw{display:inline-flex;align-items:flex-start;gap:2px;font-family:Fredoka,sans-serif;font-size:28px}
+.pw input.b{width:96px}.pw input.e{width:64px;font-size:18px;padding:6px;min-height:40px;margin-top:-14px}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.keys button{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:19px}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb h3{font-size:22px;margin-bottom:6px}.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.hint{background:var(--warnbg);border-radius:12px;padding:10px 14px;margin-top:10px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+.err{color:var(--bad);font-weight:700;font-size:15px;min-height:1.2em}
+</style>
+
+<style>
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{font-family:Fredoka,sans-serif;font-size:56px;font-weight:700;color:var(--blue);line-height:1}
+.ring small{font-size:22px;color:var(--mute)}
+.verdict{font-size:22px;font-family:Fredoka,sans-serif;font-weight:600}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 120px 92px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 92px}.srow .bar{grid-column:1/-1;order:3}}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss:first-of-type{border-top:0}
+</style>
+
+<script>
+{
+const report=p=>{try{const u=(window.MAC_PRACTICE_CONFIG||{}).resultsEndpoint;if(!u)return;fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).catch(()=>{})}catch(e){}};
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>n.toLocaleString('en-US');
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const V=v=>`<i>${v}</i>`;
+const VARS='abcdeghjkmnpqrstuwyz'.split('');
+const NAMES=['Maya','Leo','Ava','Jonah','Priya','Sam','Nora','Eli','Zoe','Marcus','Lily','Owen'];
+
+const SKILLS=[
+ {id:'D1',name:'Write multiplication using exponents',ex:'59 · 59 = 59²',tip:'The <b>base</b> is the number being multiplied. The <b>exponent</b> counts how many times it appears. 4 · 4 · 4 = 4<sup>3</sup>.'},
+ {id:'D2',name:'Evaluate powers',ex:'2⁵ = 32',tip:'Multiply the base by itself. 2<sup>5</sup> = 2·2·2·2·2 = 32. It is <b>not</b> 2 × 5!'},
+ {id:'D3',name:'Powers of ten',ex:'10<sup>□</sup> = 100,000',tip:'For 10<sup>n</sup>, the exponent equals the number of zeros. 100,000,000 has 8 zeros, so it is 10<sup>8</sup>. Count zeros in groups of three across the commas.'},
+ {id:'Y1',name:'Expressions: one operation',ex:'divide b by a → b/a',tip:'more than / sum / increased → +  ·  less than / difference / decreased → −  ·  product / times → ×  ·  divide / quotient → ÷. Watch out: “7 less than q” means q − 7, and “divide b by a” means b/a.'},
+ {id:'Y2',name:'Expressions: two operations',ex:'t more than 9·3 → 9·3 + t',tip:'Write the part that happens first and keep it together (use parentheses if it must happen first). If it says “do not simplify”, leave 9·3 as 9·3 — don’t turn it into 27.'},
+ {id:'Y3',name:'Expression word problems',ex:'gives away 11 → c − 11',tip:'gives away, spent, left → subtract  ·  split evenly, share equally → divide  ·  each pack has, per → multiply  ·  more, older, earned → add.'}
+];
+const SK=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
+
+/* ---------- expression parser (safe, no eval) ---------- */
+function norm(s){return s.toLowerCase().replace(/[·•×∙⋅x]/g,'*').replace(/÷/g,'/').replace(/[−–—]/g,'-').replace(/\s+/g,'')}
+function tokens(s){
+ const t=[];let i=0;
+ while(i<s.length){
+  const c=s[i];
+  if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;t.push({k:'n',v:parseFloat(s.slice(i,j)),raw:s.slice(i,j)});i=j;continue}
+  if(/[a-z]/.test(c)){t.push({k:'v',v:c});i++;continue}
+  if('+-*/^()'.includes(c)){t.push({k:c});i++;continue}
+  throw 0;
+ }
+ const o=[];
+ for(let k=0;k<t.length;k++){
+  const a=o[o.length-1],b=t[k];
+  if(a&&(a.k==='n'||a.k==='v'||a.k===')')&&(b.k==='n'||b.k==='v'||b.k==='('))o.push({k:'*'});
+  o.push(b);
+ }
+ return o;
+}
+function parse(str){
+ const t=tokens(norm(str));let p=0;const vars=new Set(),nums=[];
+ const peek=()=>t[p]?.k;
+ function expr(){let f=term();while(peek()==='+'||peek()==='-'){const op=t[p++].k,g=term(),h=f;f=op==='+'?e=>h(e)+g(e):e=>h(e)-g(e)}return f}
+ function term(){let f=pow();while(peek()==='*'||peek()==='/'){const op=t[p++].k,g=pow(),h=f;f=op==='*'?e=>h(e)*g(e):e=>h(e)/g(e)}return f}
+ function pow(){const f=un();if(peek()==='^'){p++;const g=pow();return e=>f(e)**g(e)}return f}
+ function un(){if(peek()==='-'){p++;const f=un();return e=>-f(e)}if(peek()==='+'){p++;return un()}return prim()}
+ function prim(){const x=t[p++];if(!x)throw 0;
+  if(x.k==='n'){nums.push(x.v);return()=>x.v}
+  if(x.k==='v'){vars.add(x.v);return e=>e[x.v]}
+  if(x.k==='('){const f=expr();if(t[p++]?.k!==')')throw 0;return f}
+  throw 0}
+ if(!t.length)throw 0;
+ const f=expr();if(p!==t.length)throw 0;
+ return{f,vars,nums};
+}
+function same(a,b,vars){
+ for(let k=0;k<5;k++){
+  const e={};vars.forEach(v=>e[v]=Math.round((1.3+Math.random()*9)*100)/100);
+  const x=a(e),y=b(e);
+  if(!isFinite(x)||Math.abs(x-y)>1e-6*Math.max(1,Math.abs(y)))return false;
+ }
+ return true;
+}
+
+/* ---------- question generators ---------- */
+const GEN={
+ D1(){
+  const b=pick([2,3,4,5,6,7,8,9,10,11,12,15,20,25,38,47,59,83]),n=b>12?R(2,3):R(2,5);
+  return{skill:'D1',kind:'pow',b,n,key:`D1${b}-${n}`,
+   prompt:'Write the expression using an exponent.',
+   disp:Array(n).fill(b).join(' · '),
+   answerHtml:`${b}<sup>${n}</sup>`,
+   explain:`${b} is multiplied ${n} times, so the base is ${b} and the exponent is ${n}: ${b}<sup>${n}</sup>.`,
+   hint:'Count how many times the number appears. That count is the exponent.'};
+ },
+ D2(){
+  const pairs=[[2,R(3,6)],[3,R(2,4)],[4,R(2,3)],[5,R(2,3)],[pick([6,7,8,9,11,12]),2],[10,R(2,4)],[1,R(3,6)],[pick([2,3]),R(2,4)],[pick([13,15,20]),2]];
+  const [b,e]=pick(pairs),ans=b**e;
+  const wordy=Math.random()<.6;
+  return{skill:'D2',kind:'num',ans,key:`D2${b}-${e}`,
+   prompt:wordy?`What is ${b} raised to the power of ${e}?`:'Evaluate.',
+   disp:wordy?'':`${b}<sup>${e}</sup> = ?`,
+   mistakes:[[b*e,`That’s ${b} × ${e}. An exponent means multiply ${b} by itself ${e} times.`],[b+e,`That’s ${b} + ${e}. An exponent means repeated multiplication.`]],
+   answerHtml:fmt(ans),
+   explain:`${b}<sup>${e}</sup> = ${Array(e).fill(b).join(' · ')} = ${fmt(ans)}`,
+   hint:`Write it out: ${Array(e).fill(b).join(' × ')}. Multiply left to right.`};
+ },
+ D3(){
+  const n=Math.random()<.55?R(5,9):R(1,4),N=10**n,v=Math.random();
+  const base={skill:'D3',n,key:`D3${n}`,
+   answerHtml:`10<sup>${n}</sup> = ${fmt(N)}`,
+   explain:`${fmt(N)} is a 1 followed by <b>${n}</b> zero${n>1?'s':''}, so it equals 10<sup>${n}</sup>.`,
+   hint:'Count the zeros. Each comma group has 3 zeros.'};
+  if(v<.7)return{...base,kind:'exp10',prompt:'Find the missing exponent.',disp:`10<sup>□</sup> = ${fmt(N)}`};
+  return{...base,kind:'num',ans:N,key:`D3v${n}`,prompt:'Write the power of ten as a number.',disp:`10<sup>${n}</sup> = ?`,mistakes:[[10*n,`That’s 10 × ${n}. 10<sup>${n}</sup> means a 1 followed by ${n} zeros.`]],hint:`Write a 1 and then ${n} zero${n>1?'s':''}.`};
+ },
+ Y1(){
+  const v=pick(VARS);let w=pick(VARS);while(w===v)w=pick(VARS);const A=R(2,15);
+  const T=[
+   [`${V(v)} more than ${A}`,`${A}+${v}`,`${A} + ${V(v)}`],
+   [`${A} more than ${V(v)}`,`${v}+${A}`,`${V(v)} + ${A}`],
+   [`${A} less than ${V(v)}`,`${v}-${A}`,`${V(v)} − ${A}`,`${A}-${v}`,`“${A} less than ${V(v)}” means start with ${V(v)} and take away ${A}.`],
+   [`subtract ${A} from ${V(v)}`,`${v}-${A}`,`${V(v)} − ${A}`,`${A}-${v}`,`“Subtract ${A} from ${V(v)}” means start with ${V(v)}, then take away ${A}.`],
+   [`the sum of ${V(v)} and ${A}`,`${v}+${A}`,`${V(v)} + ${A}`],
+   [`the difference of ${V(v)} and ${A}`,`${v}-${A}`,`${V(v)} − ${A}`,`${A}-${v}`,'In a difference, keep the numbers in the order they are given.'],
+   [`the product of ${A} and ${V(v)}`,`${A}*${v}`,`${A}${V(v)}  (or ${A} × ${V(v)})`],
+   [`${A} times ${V(v)}`,`${A}*${v}`,`${A}${V(v)}  (or ${A} × ${V(v)})`],
+   [`divide ${V(v)} by ${A}`,`${v}/${A}`,fr(V(v),A),`${A}/${v}`,`“Divide ${V(v)} by ${A}” means ${V(v)} goes on top: ${V(v)} ÷ ${A}.`],
+   [`divide ${V(v)} by ${V(w)}`,`${v}/${w}`,fr(V(v),V(w)),`${w}/${v}`,`“Divide ${V(v)} by ${V(w)}” means ${V(v)} goes on top.`],
+   [`the quotient of ${V(v)} and ${A}`,`${v}/${A}`,fr(V(v),A),`${A}/${v}`,'In a quotient, the first number goes on top.'],
+   [`${V(v)} decreased by ${A}`,`${v}-${A}`,`${V(v)} − ${A}`,`${A}-${v}`],
+   [`${V(v)} increased by ${A}`,`${v}+${A}`,`${V(v)} + ${A}`]
+  ];
+  const [t,a,s,r,why]=pick(T);
+  return{skill:'Y1',kind:'expr',ans:a,rev:r||null,consts:[],key:'Y1'+t,
+   prompt:'Write an expression for the operation described below.',disp:`<span style="font-size:24px">${t}</span>`,
+   answerHtml:s,explain:why||'Match the key word to the operation.',
+   hint:'more than / sum → +, less than / difference → −, product / times → ×, divide / quotient → ÷'};
+ },
+ Y2(){
+  const v=pick(VARS),A=R(2,9),B=R(2,9);
+  const T=[
+   [`${V(v)} more than the product of ${A} and ${B}`,`${A}*${B}+${v}`,`${A} · ${B} + ${V(v)}`,'Find the product first (keep it as a product), then add.'],
+   [`${V(v)} less than the product of ${A} and ${B}`,`${A}*${B}-${v}`,`${A} · ${B} − ${V(v)}`,`Start with the product ${A} · ${B}, then take away ${V(v)}.`],
+   [`${A} times the sum of ${V(v)} and ${B}`,`${A}*(${v}+${B})`,`${A}(${V(v)} + ${B})`,'The sum must happen first, so put it in parentheses.'],
+   [`divide the sum of ${V(v)} and ${A} by ${B}`,`(${v}+${A})/${B}`,fr(`${V(v)} + ${A}`,B),'The whole sum goes on top of the fraction bar (or in parentheses).'],
+   [`subtract ${A} from the quotient of ${V(v)} and ${B}`,`${v}/${B}-${A}`,`${fr(V(v),B)} − ${A}`,`First the quotient ${V(v)} ÷ ${B}, then take away ${A}.`],
+   [`${A} less than the product of ${B} and ${V(v)}`,`${B}*${v}-${A}`,`${B}${V(v)} − ${A}`,`Start with ${B}${V(v)}, then take away ${A}.`],
+   [`add ${A} to the product of ${B} and ${V(v)}`,`${B}*${v}+${A}`,`${B}${V(v)} + ${A}`,'Write the product, then add.']
+  ];
+  const [t,a,s,why]=pick(T);
+  return{skill:'Y2',kind:'expr',ans:a,rev:null,consts:[A,B],key:'Y2'+t,
+   prompt:'Write an expression for the sequence of operations described below. <i>Do not simplify any part of the expression.</i>',disp:`<span style="font-size:24px">${t}</span>`,
+   answerHtml:s,explain:why,
+   hint:'Find what happens first and keep it together. Don’t calculate the numbers. Use ( ) if the first step is a sum or difference.'};
+ },
+ Y3(){
+  const v=pick(VARS),N=pick(NAMES),A=R(2,12);
+  const T=[
+   [`${N} has ${V(v)} stickers. ${N} gives away ${A} of them. Write an expression that shows how many stickers ${N} has left.`,`${v}-${A}`,`${V(v)} − ${A}`,`${A}-${v}`,'“Gives away” means subtract from what you started with.'],
+   [`${N} baked ${V(v)} cookies and split them evenly among ${A} plates. Write an expression that shows how many cookies are on each plate.`,`${v}/${A}`,fr(V(v),A),`${A}/${v}`,'“Split evenly” means divide the total by the number of groups.'],
+   [`${N} had ${V(v)} dollars and then earned ${A} more dollars. Write an expression that shows how many dollars ${N} has now.`,`${v}+${A}`,`${V(v)} + ${A}`,null,'“Earned more” means add.'],
+   [`${N} buys ${V(v)} packs of trading cards. Each pack has ${A} cards. Write an expression that shows how many cards ${N} bought in all.`,`${A}*${v}`,`${A}${V(v)}  (or ${A} × ${V(v)})`,null,'Equal groups (each pack has the same number) means multiply.'],
+   [`${A} friends share ${V(v)} grapes equally. Write an expression that shows how many grapes each friend gets.`,`${v}/${A}`,fr(V(v),A),`${A}/${v}`,'“Share equally” means divide the total by the number of friends.'],
+   [`${N} is ${V(v)} years old. ${N}’s cousin is ${A} years older. Write an expression that shows the cousin’s age.`,`${v}+${A}`,`${V(v)} + ${A}`,null,'“Older” means add years.'],
+   [`Movie tickets cost ${A} dollars each. ${N} buys ${V(v)} tickets. Write an expression that shows the total cost.`,`${A}*${v}`,`${A}${V(v)}  (or ${A} × ${V(v)})`,null,'Same price for each ticket means multiply.'],
+   [`A shelf holds ${V(v)} books. ${N} takes ${A} books off the shelf. Write an expression that shows how many books are left on the shelf.`,`${v}-${A}`,`${V(v)} − ${A}`,`${A}-${v}`,'“Takes off… left” means subtract.'],
+   [`${N} ran ${V(v)} laps on Monday and ${A} times as many laps on Tuesday. Write an expression for the laps on Tuesday.`,`${A}*${v}`,`${A}${V(v)}  (or ${A} × ${V(v)})`,null,'“Times as many” means multiply.']
+  ];
+  const [t,a,s,r,why]=pick(T);
+  return{skill:'Y3',kind:'expr',ans:a,rev:r,consts:[],key:'Y3'+t.slice(0,30),
+   prompt:t,disp:'',answerHtml:s,explain:why,
+   hint:'gives away / left → subtract · split / share evenly → divide · each / per / times as many → multiply · more / older / earned → add'};
+ }
+};
+function makeSet(plan){
+ const qs=[],seen=new Set();
+ plan.forEach(([id,n])=>{let tries=0;for(let k=0;k<n&&tries<200;tries++){const q=GEN[id]();if(seen.has(q.key))continue;seen.add(q.key);qs.push(q);k++}});
+ return qs;
+}
+
+/* ---------- checking ---------- */
+function check(q,inp){
+ const fail=(msg,ok=false)=>({ok,msg});
+ if(q.kind==='pow'){
+  const b=+inp.b,n=+inp.e;
+  if(inp.b===''||inp.e==='')return{err:'Fill in both boxes: the base and the exponent.'};
+  if(b===q.b&&n===q.n)return{ok:true};
+  if(b===q.n&&n===q.b)return fail('The base and exponent are switched. The base is the number being multiplied; the exponent is how many times.');
+  if(b===q.b)return fail(`Right base! But count again: ${q.b} appears ${q.n} times.`);
+  return fail('');
+ }
+ if(q.kind==='exp10'){
+  if(inp.e==='')return{err:'Type the exponent.'};
+  const n=+inp.e;if(n===q.n)return{ok:true};
+  if(Math.abs(n-q.n)<=2)return fail(`Close — you were off by ${Math.abs(n-q.n)}. Count the zeros slowly, one comma group (3 zeros) at a time.`);
+  return fail('');
+ }
+ if(q.kind==='num'){
+  const s=String(inp.v).replace(/[,\s]/g,'');
+  if(s==='')return{err:'Type a number.'};
+  if(!/^\d+$/.test(s))return{err:'Type a whole number (digits only).'};
+  const n=+s;if(n===q.ans)return{ok:true};
+  const m=(q.mistakes||[]).find(([v])=>v===n);
+  return fail(m?m[1]:'');
+ }
+ /* expr */
+ const s=String(inp.v).trim();
+ if(!s)return{err:'Type an expression.'};
+ let P;try{P=parse(s)}catch(e){return{err:'Hmm, I can’t read that. Use letters, numbers, + − * / and ( ).'}}
+ const A=parse(q.ans);
+ const extra=[...P.vars].filter(v=>!A.vars.has(v));
+ if(extra.length)return fail(`The letter “${extra[0]}” isn’t in the problem. Use ${[...A.vars].join(' and ')}.`);
+ if([...A.vars].some(v=>!P.vars.has(v)))return fail(`Your expression needs the variable ${[...A.vars].join(' and ')}.`);
+ const vars=[...A.vars];
+ if(same(P.f,A.f,vars)){
+  const miss=q.consts.filter(c=>!P.nums.includes(c));
+  if(miss.length)return fail('That has the right value, but the directions say <b>do not simplify</b>. Keep every number from the problem in your expression.');
+  return{ok:true};
+ }
+ if(q.rev&&same(P.f,parse(q.rev).f,vars))return fail('Your numbers are in the wrong order. Order matters for subtraction and division.');
+ return fail('');
+}
+
+/* ---------- state ---------- */
+let S={screen:'home'};
+const LS='mc-quizprep-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}};
+const save=h=>{try{localStorage.setItem(LS,JSON.stringify(h))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+function start(mode,ids){
+ let plan;
+ if(mode==='full')plan=SKILLS.map(s=>[s.id,3]);
+ else plan=ids.map(id=>[id,ids.length===1?6:4]);
+ S={screen:'quiz',mode,title:mode==='full'?'Practice quiz':ids.length===1?SK[ids[0]].name:'Focus practice',qs:makeSet(plan),i:0,res:[],checked:null,hint:false};
+ render();
+}
+
+/* ---------- views ---------- */
+function status(c,t){if(!t)return['New','t-new'];const p=c/t;return p>=.8?['Got it','t-ok']:p>=.6?['Almost','t-warn']:['Needs work','t-bad']}
+
+function home(){
+ const h=load();
+ const sk=SKILLS.map(s=>{const r=h[s.id];const [l,c]=status(r?.c,r?.t);return`<div class="sk"><div class="row" style="justify-content:space-between"><b>${s.name}</b><span class="tag ${c}">${l}${r?` · ${r.c}/${r.t}`:''}</span></div><small>e.g. ${s.ex}</small><button class="btn alt" data-p="${s.id}">Practice this</button></div>`}).join('');
+ const weak=SKILLS.filter(s=>h[s.id]&&h[s.id].c/h[s.id].t<.8).map(s=>s.id);
+ return`<div class="card"><h2 style="font-size:28px">Ready to practice?</h2>
+ <p style="margin:8px 0 16px">This quiz covers the same 6 skills from the IXL quiz: exponents, powers of ten and writing expressions. You’ll get 18 new questions, feedback after each one, and a report showing which skills you’ve got and which need more work.</p>
+ <div class="row"><button class="btn" id="go">Start practice quiz (18 questions)</button>${weak.length?`<button class="btn coral" id="weak">Practice my weak skills (${weak.length})</button>`:''}</div>
+ <details><summary>Quick review before you start</summary><div class="tips">${SKILLS.map(s=>`<div><b>${s.name}</b><br>${s.tip}</div>`).join('')}</div></details></div>
+ <div class="card"><h2 style="font-size:24px">Skills</h2><p class="note">Badges show the most recent result for each skill on this device.</p><div class="skills">${sk}</div></div>
+`;
+}
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function txt(h){const d=document.createElement('template');d.innerHTML=String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<sup>/g,'^').replace(/<\/sup>/g,'');return d.content.textContent.replace(/\s+/g,' ').trim()}
+function summaryText(a){
+ const lines=[`Math quiz prep — ${a.day}`,`${a.title}: ${a.score}/${a.total} (${a.pct}%)${a.ready?' — READY':''}`];
+ SKILLS.forEach(s=>{const b=a.skills?.[s.id];if(b)lines.push(`• ${s.name}: ${b.c}/${b.t}`)});
+ if(a.missed?.length){lines.push('Missed:');a.missed.forEach(m=>lines.push(`- ${m.q} | answered ${m.given} | correct ${m.correct}`))}
+ return lines.join('\n');
+}
+let DB=null;const dbP=(async()=>{try{DB=await window.claude?.use?.('db')}catch(e){DB=null}return DB})();
+async function saveAttempt(){
+ const a=S.summary;report({quizId:'math-exponents',quizTitle:'Math — Exponents & expressions',dateISO:new Date().toISOString(),score:a.score,total:a.total,perTopic:Object.fromEntries(Object.entries(a.skills).map(([k,v])=>[SK[k].name,{correct:v.c,total:v.t}])),missed:a.missed.map(x=>({question:x.q,chosen:x.given,correct:x.correct,topic:SK[x.skill].name}))});
+ const setMsg=m=>{S.saveMsg=m;const e=$('#savest');if(e)e.textContent=m};
+ const t=setTimeout(()=>setMsg('Couldn’t reach the progress tracker. Use “Copy results for Dad” instead.'),10000);
+ const db=await dbP;
+ if(!db){clearTimeout(t);setMsg('Results sent to Dad’s tracker. You can also copy them below.');return}
+ try{await db.collection('attempts').add({...S.summary});clearTimeout(t);setMsg('✓ Saved to the progress tracker.')}
+ catch(e){clearTimeout(t);setMsg('Results couldn’t be saved to the tracker. Use “Copy results for Dad”.')}
+}
+async function progress(){
+ const app=$('#app');
+ app.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:28px">Progress history</h2><button class="btn alt" id="home" style="min-height:44px">Back</button></div><p class="note" id="pst" style="font-size:16px">Loading…</p><div id="plist"></div></div>`;
+ $('#home').addEventListener('click',()=>{S={screen:'home'};render()});
+ const st=$('#pst');const t=setTimeout(()=>st.textContent='The progress tracker can’t be reached right now.',10000);
+ const db=await dbP;
+ if(!db){clearTimeout(t);st.textContent='Progress history is only available when signed in to the account that owns this page.';return}
+ try{
+  const snap=await db.collection('attempts').orderBy('at','desc').limit(200).get();clearTimeout(t);
+  if(S.screen!=='progress')return;
+  if(snap.empty){st.textContent='No finished quizzes saved yet.';return}
+  st.textContent=`${snap.size} finished quiz${snap.size>1?'zes':''}, newest first.`;
+  $('#plist').innerHTML=snap.docs.map(d=>{const a=d.data();const tags=SKILLS.filter(s=>a.skills?.[s.id]).map(s=>{const b=a.skills[s.id],[l,c]=status(b.c,b.t);return`<span class="tag ${c}" title="${esc(l)}">${esc(s.name)} ${esc(b.c)}/${esc(b.t)}</span>`}).join(' ');
+   return`<div class="miss"><div class="row" style="justify-content:space-between"><b>${esc(a.day)} · ${esc(a.title)}</b><span class="tag ${a.ready?'t-ok':a.pct>=75?'t-warn':'t-bad'}">${esc(a.score)}/${esc(a.total)} · ${esc(a.pct)}%</span></div><div class="row" style="gap:6px;margin-top:8px">${tags}</div>${a.missed?.length?`<details><summary>${a.missed.length} missed</summary>${a.missed.map(m=>`<p style="margin:6px 0;font-size:15px">${esc(m.q)}<br><span class="note">Answered ${esc(m.given)} · correct ${esc(m.correct)}</span></p>`).join('')}</details>`:''}</div>`}).join('');
+ }catch(e){clearTimeout(t);st.textContent='Progress history can’t be loaded here. It opens for the account that owns this page.'}
+}
+
+function inputHtml(q){
+ if(q.kind==='pow')return`<div class="pw"><input class="b" id="ib" inputmode="numeric" aria-label="base" autocomplete="off"><input class="e" id="ie" inputmode="numeric" aria-label="exponent" autocomplete="off"></div>`;
+ if(q.kind==='exp10')return`<div class="pw"><span style="padding-top:8px">10</span><input class="e" id="ie" inputmode="numeric" aria-label="exponent" autocomplete="off"></div>`;
+ if(q.kind==='num')return`<input class="w-num" id="iv" inputmode="numeric" aria-label="answer" autocomplete="off">`;
+ return`<div><input class="w-expr" id="iv" aria-label="expression" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. b/4"><div class="keys">${['+','−','×','÷','(',')'].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div><p class="note">Use / or ÷ for divide (b/4), * or × for times (5n works too).</p></div>`;
+}
+
+function quiz(){
+ const q=S.qs[S.i],n=S.qs.length,c=S.checked;
+ return`<div class="card"><div class="meta"><span>${S.title} · Question ${S.i+1} of ${n}</span><span>${SK[q.skill].name}</span></div>
+ <div class="prog"><i style="width:${(S.i+(c?1:0))/n*100}%"></i></div>
+ <p class="q">${q.prompt}</p>${q.disp?`<div class="disp">${q.disp}</div>`:''}
+ <form id="f" autocomplete="off"><div class="ans">${inputHtml(q)}</div><div class="err" id="err"></div>
+ ${c?'':`<div class="row"><button class="btn" type="submit">Check answer</button>${S.hint?'':'<button class="btn alt" type="button" id="hb">Hint</button>'}</div>`}</form>
+ ${S.hint&&!c?`<div class="hint"><b>Hint:</b> ${q.hint}</div>`:''}
+ ${c?`<div class="fb ${c.ok?'ok':'bad'}"><h3>${c.ok?pick(['Correct!','Nice work!','You got it!','Exactly right!']):'Not quite'}</h3>
+  ${c.ok?'':`${c.msg?`<p>${c.msg}</p>`:''}<p><b>Correct answer:</b> <span style="font-family:Fredoka;font-size:22px">${q.answerHtml}</span></p>`}
+  <p>${q.explain}</p></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="nx">${S.i+1<n?'Next question →':'See my results'}</button></div>`:''}
+ </div><button class="btn alt" id="quit" style="min-height:44px">Quit to home</button>`;
+}
+
+function results(){
+ const by={};SKILLS.forEach(s=>by[s.id]={c:0,t:0});
+ S.res.forEach((r,k)=>{const id=S.qs[k].skill;by[id].t++;if(r.ok)by[id].c++});
+ const tot=S.res.filter(r=>r.ok).length,n=S.res.length,pct=Math.round(tot/n*100);
+ const used=SKILLS.filter(s=>by[s.id].t);
+ const weak=used.filter(s=>by[s.id].c/by[s.id].t<.8);
+ const ready=pct>=90&&used.every(s=>by[s.id].c/by[s.id].t>=.6);
+ const verdict=ready?'Ready for the quiz!':pct>=75?'Almost there — practice the skills marked below':'Keep practicing — focus on the skills marked below';
+ const h=load();used.forEach(s=>h[s.id]=by[s.id]);save(h);
+ const rows=used.map(s=>{const b=by[s.id],p=b.c/b.t,[l,c]=status(b.c,b.t);const col=p>=.8?'var(--ok)':p>=.6?'var(--warn)':'var(--bad)';return`<div class="srow"><div><b>${s.name}</b><br><span class="note">${b.c} of ${b.t} correct</span></div><div class="bar"><i style="width:${p*100}%;background:${col}"></i></div><span class="tag ${c}" style="justify-self:end">${l}</span></div>`}).join('');
+ const missed=S.res.map((r,k)=>[r,S.qs[k]]).filter(([r])=>!r.ok);
+ S.weakIds=weak.map(s=>s.id);
+ S.summary={at:new Date().toISOString(),day:new Date().toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),mode:S.mode,title:S.title,score:tot,total:n,pct,ready,
+  skills:Object.fromEntries(used.map(s=>[s.id,by[s.id]])),
+  missed:missed.map(([r,q])=>({skill:q.skill,q:txt(q.prompt+(q.disp?' '+q.disp:'')),given:txt(r.shown),correct:txt(q.answerHtml)}))};
+ return`<div class="card"><div class="score"><div class="ring">${tot}<small>/${n}</small></div><div><div class="verdict" style="color:${ready?'var(--ok)':pct>=75?'var(--warn)':'var(--bad)'}">${verdict}</div><p class="note" style="font-size:16px">${pct}% correct. ${ready?'Every skill is solid. Try one more fresh quiz to be sure!':`To be quiz-ready: score 90% or better with no skill marked “Needs work”.`}</p></div></div>
+ <div class="row" style="margin-top:16px">${weak.length?`<button class="btn coral" id="weak2">Practice ${weak.length===1?'this skill':'these '+weak.length+' skills'}</button>`:''}<button class="btn" id="go">New ${S.mode==='full'?'practice quiz':'full quiz'}</button><button class="btn alt" id="home">Home</button></div>
+ <div class="row" style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><button class="btn alt" id="copy">Copy results for Dad</button><span class="note" id="savest" style="font-size:15px">${S.saveMsg||''}</span></div></div>
+ <div class="card"><h2 style="font-size:24px">Skill report</h2>${rows}</div>
+ ${missed.length?`<div class="card"><h2 style="font-size:24px">Review missed questions</h2>${missed.map(([r,q])=>`<div class="miss"><span class="tag t-bad">${SK[q.skill].name}</span><p style="margin:8px 0 4px">${q.prompt}</p>${q.disp?`<div style="font-family:Fredoka;font-size:22px">${q.disp}</div>`:''}<p style="margin:6px 0">You answered: <b>${r.shown}</b> · Correct: <b style="font-family:Fredoka">${q.answerHtml}</b></p><p class="note" style="font-size:15px">${q.explain}</p></div>`).join('')}</div>`:''}`;
+}
+
+function render(){
+ const app=$('#app');
+ if(S.screen==='home')app.innerHTML=home();
+ else if(S.screen==='quiz')app.innerHTML=quiz();
+ else if(S.screen==='progress'){progress();return}
+ else app.innerHTML=results();
+ bind();
+ if(S.screen==='results'&&!S.saved){S.saved=true;saveAttempt()}
+}
+function shownAnswer(q,inp){
+ if(q.kind==='pow')return`${inp.b}<sup>${inp.e}</sup>`;
+ if(q.kind==='exp10')return`10<sup>${inp.e}</sup>`;
+ return String(inp.v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+}
+function bind(){
+ $('#go')?.addEventListener('click',()=>start('full'));
+ $('#home')?.addEventListener('click',()=>{S={screen:'home'};render();scrollTo(0,0)});
+ $('#quit')?.addEventListener('click',()=>{S={screen:'home'};render()});
+ $('#weak')?.addEventListener('click',()=>{const h=load();start('focus',SKILLS.filter(s=>h[s.id]&&h[s.id].c/h[s.id].t<.8).map(s=>s.id))});
+ $('#weak2')?.addEventListener('click',()=>{start('focus',S.weakIds);scrollTo(0,0)});
+ $('#prog')?.addEventListener('click',()=>{S={screen:'progress'};render();scrollTo(0,0)});
+ $('#copy')?.addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(summaryText(S.summary));b.textContent='Copied! Paste it in a text to Dad'}catch(e){b.textContent='Couldn’t copy — show Dad this screen'}});
+ document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>start('focus',[b.dataset.p])));
+ if(S.screen!=='quiz')return;
+ const q=S.qs[S.i];
+ const first=$('#ib')||$('#ie')||$('#iv');
+ if(S.checked){
+  const inp=S.checked.inp;
+  if($('#ib'))$('#ib').value=inp.b;if($('#ie'))$('#ie').value=inp.e;if($('#iv'))$('#iv').value=inp.v;
+  document.querySelectorAll('#f input,#f .keys button').forEach(e=>e.disabled=true);
+  $('#nx').focus();
+  $('#nx').addEventListener('click',()=>{S.i++;S.checked=null;S.hint=false;if(S.i>=S.qs.length)S.screen='results';render();scrollTo(0,0)});
+  return;
+ }
+ first?.focus({preventScroll:true});
+ $('#hb')?.addEventListener('click',()=>{S.hint=true;const keep=collect();render();restore(keep)});
+ document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{const i=$('#iv'),k=b.dataset.k,p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+k+i.value.slice(i.selectionEnd??p);i.focus();i.setSelectionRange(p+1,p+1)}));
+ $('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=collect();const r=check(q,inp);
+  if(r.err){$('#err').textContent=r.err;return}
+  S.checked={ok:r.ok,msg:r.msg,inp};S.res[S.i]={ok:r.ok,shown:shownAnswer(q,inp)};render();
+ });
+}
+const collect=()=>({b:$('#ib')?.value.trim()??'',e:$('#ie')?.value.trim()??'',v:$('#iv')?.value.trim()??''});
+const restore=k=>{if($('#ib'))$('#ib').value=k.b;if($('#ie'))$('#ie').value=k.e;if($('#iv'))$('#iv').value=k.v};
+
+const boot=d=>{if(d&&d.screen)S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

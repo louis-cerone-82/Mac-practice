@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English colonies quiz prep</title>
+<meta name="claude:search" content="An interactive social studies practice quiz for advanced fifth graders on early English settlements in North America: Roanoke, Jamestown, Plymouth, Massachusetts Bay and relations with Native peoples. Multiple-choice questions with instant feedback and a skill-by-skill report of topics mastered and topics to review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#0d1430);--card:light-dark(#fff,#16204a);--ink:light-dark(#121a33,#eef2ff);--mute:light-dark(#56607e,#a9b3d6);--blue:light-dark(#1f4fd8,#7ea0ff);--band:light-dark(#1f4fd8,#12205c);--coral:light-dark(#e8452a,#ff7a5f);--ok:light-dark(#11804a,#4fd38f);--okbg:light-dark(#e3f7ec,#123b2a);--bad:light-dark(#c42d1b,#ff8a78);--badbg:light-dark(#fde8e4,#4a1d18);--warn:light-dark(#b26a00,#ffc15c);--warnbg:light-dark(#fff3dc,#3d2c0c);--line:light-dark(#d9e0f5,#2a3870)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:22px 16px 26px}
+header .in{max-width:860px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(28px,5vw,42px)}
+header p{margin:6px 0 0;opacity:.9;font-size:16px}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(40px,8vw,64px);font-weight:700;letter-spacing:-1px;opacity:.95}
+.big sup{font-size:.5em}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-weight:800;background:var(--blue);color:#fff}
+.btn.alt{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.coral{background:var(--coral)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.sk{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.sk b{font-size:16px}.sk small{color:var(--mute);font-size:14px}
+.sk .btn{margin-top:auto;min-height:44px;padding:8px 12px;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-bad{background:var(--badbg);color:var(--bad)}.t-new{background:var(--bg);color:var(--mute)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.tips{display:grid;gap:10px;margin-top:8px}.tips div{border-left:4px solid var(--blue);padding:4px 12px;background:var(--bg);border-radius:0 10px 10px 0}
+</style>
+
+<header><div class="in"><div><a href="index.html" style="color:#fff;font-weight:800;text-decoration:none;display:inline-block;min-height:44px;padding-top:4px">← All quizzes</a><h1 id="hdr">Early English colonies</h1><p id="sub">Practice for McCallum's history quiz · questions shuffle every time</p></div><div class="big" aria-hidden="true">1607</div></div></header>
+
+<main id="app"></main>
+
+<style>
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:14px;font-weight:700}
+.q{font-size:20px;margin:6px 0 4px}
+.disp{font-family:Fredoka,sans-serif;font-size:30px;margin:14px 0;overflow-wrap:anywhere}
+.disp sup{font-size:.55em}
+.ans{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin:14px 0}
+.ans input{font-size:22px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:52px}
+.ans input:focus{border-color:var(--blue)}
+.w-num{width:200px}.w-expr{width:min(100%,320px)}
+.pw{display:inline-flex;align-items:flex-start;gap:2px;font-family:Fredoka,sans-serif;font-size:28px}
+.pw input.b{width:96px}.pw input.e{width:64px;font-size:18px;padding:6px;min-height:40px;margin-top:-14px}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.keys button{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:19px}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb h3{font-size:22px;margin-bottom:6px}.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.hint{background:var(--warnbg);border-radius:12px;padding:10px 14px;margin-top:10px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+.err{color:var(--bad);font-weight:700;font-size:15px;min-height:1.2em}
+</style>
+
+<style>
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{font-family:Fredoka,sans-serif;font-size:56px;font-weight:700;color:var(--blue);line-height:1}
+.ring small{font-size:22px;color:var(--mute)}
+.verdict{font-size:22px;font-family:Fredoka,sans-serif;font-weight:600}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 120px 92px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 92px}.srow .bar{grid-column:1/-1;order:3}}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss:first-of-type{border-top:0}
+</style>
+
+<style>
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 16px;min-height:52px;font-size:17px;font-weight:600;display:flex;gap:12px;align-items:center}
+.opt b{flex:none;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-size:15px}
+.opt.sel{border-color:var(--blue)}.opt.sel b{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+</style>
+<script>
+{
+const report=p=>{try{const u=(window.MAC_PRACTICE_CONFIG||{}).resultsEndpoint;if(!u)return;fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).catch(()=>{})}catch(e){}};
+const TOPICS=[
+ {id:'why',name:'Why England started colonies',tip:'England wanted <b>riches</b> (gold, furs, tobacco), to <b>compete with Spain</b>, a <b>Northwest Passage</b> to Asia, and land for its growing population. Some colonists wanted <b>religious freedom</b>. A <b>charter</b> is written permission from the monarch; a <b>joint-stock company</b> lets many investors share the cost, risk and profit.'},
+ {id:'roa',name:'Roanoke, the Lost Colony',tip:'Sponsored by <b>Sir Walter Raleigh</b>. The 1587 colony was led by <b>John White</b>; his granddaughter <b>Virginia Dare</b> was the first English child born in the Americas. White sailed home for supplies, war with Spain delayed him, and when he returned in <b>1590</b> the colonists were gone, with <b>“CROATOAN”</b> carved on a post.'},
+ {id:'jam',name:'Jamestown',tip:'<b>1607</b>, Virginia Company, first <b>permanent</b> English settlement. Swampy site, disease, many “gentlemen” who hunted for gold instead of farming. <b>John Smith</b>: “he who does not work shall not eat.” <b>Starving Time</b> 1609–10. <b>John Rolfe</b>’s tobacco became the cash crop. <b>1619</b>: House of Burgesses (first elected assembly) and the first recorded enslaved Africans in Virginia.'},
+ {id:'ply',name:'Plymouth and the Pilgrims',tip:'Pilgrims were <b>Separatists</b> who left the Church of England. <b>Mayflower</b>, <b>1620</b>, landed at Cape Cod, outside their charter. They signed the <b>Mayflower Compact</b> to make and obey fair laws: early self-government. Half died the first winter. <b>Squanto</b> (Tisquantum) taught them to plant corn; <b>Massasoit</b> of the <b>Wampanoag</b> made a peace treaty. Harvest feast in <b>1621</b>.'},
+ {id:'mab',name:'Massachusetts Bay and dissenters',tip:'<b>Puritans</b> wanted to <i>purify</i> the Church of England, not leave it. <b>John Winthrop</b>, 1630, Boston, “a city upon a hill.” Thousands came in the <b>Great Migration</b>. Town meetings, schools, Harvard (1636). Dissenters were banished: <b>Roger Williams</b> founded Rhode Island with religious freedom; <b>Anne Hutchinson</b> followed; <b>Thomas Hooker</b> founded Connecticut.'},
+ {id:'nat',name:'Native peoples, timeline and comparisons',tip:'<b>Timeline:</b> Roanoke 1587 → Jamestown 1607 → House of Burgesses 1619 → Mayflower 1620 → Massachusetts Bay 1630. The <b>Powhatan</b> in Virginia and the <b>Wampanoag</b> in New England traded with and helped colonists at first. Conflict grew over <b>land</b> (different ideas about owning land) and broken promises. European <b>diseases</b> like smallpox killed huge numbers of Native people. Later wars: <b>Pequot War</b> (1636–37) and <b>King Philip’s War</b> (1675–76, led by Metacom, Massasoit’s son).'}
+];
+// [topic, question, correct, wrong1, wrong2, wrong3, explanation]
+const BANK=[
+ ['why','Which of these was NOT a main reason England started colonies in North America?','To spread the English language to Asia','To find gold and other riches','To compete with Spain for land and power','To find a Northwest Passage to Asia','England wanted riches, to keep up with Spain, a shortcut to Asia, and land. Spreading English to Asia was not a goal.'],
+ ['why','What is a charter?','A written document from the king or queen giving permission to start a colony','A ship used to carry settlers','A treaty with Native American leaders','A list of supplies for a colony','A charter gave a company or group the legal right to settle and govern land.'],
+ ['why','The Virginia Company was a joint-stock company. What does that mean?','Many investors shared the cost and risk, hoping to share the profits','The king paid for everything and kept the profits','Settlers owned the company and voted on everything','It was run jointly by England and Spain','Selling shares spread the risk: if the colony failed, no single investor lost everything.'],
+ ['why','Why did England want to compete with Spain in the Americas?','Spain had grown rich and powerful from gold and silver in its American colonies','Spain had promised to give England its colonies','Spain had already settled all of North America','England and Spain were allies who shared colonies','Spain’s wealth from Mexico and South America made England eager for colonies of its own.'],
+ ['why','What was the Northwest Passage that explorers hoped to find?','A water route through North America to Asia','A road from Virginia to Massachusetts','A safe harbor on the coast of England','A trail used by Native Americans to trade furs','A sea route to Asia would have made trade with China and India much faster and cheaper.'],
+ ['why','Which group of colonists came mainly for religious reasons?','The Pilgrims and Puritans of New England','The gold seekers at Jamestown','The tobacco planters of Virginia','The investors of the Virginia Company','Pilgrims and Puritans wanted to worship in their own way; Jamestown was mostly about making money.'],
+ ['why','In the early 1600s, many poor English people were willing to move to America because…','England was crowded and land there was hard to get','England had run out of food completely','The king forced everyone to leave','America was already full of English towns','Land in America offered a chance to own a farm, something few poor people in England could do.'],
+ ['why','Mercantilism is the idea that colonies exist to…','Send raw materials to the home country and buy its finished goods, making the home country rich','Govern themselves without the home country','Trade freely with any country they choose','Make the Native Americans rich','Under mercantilism, colonies helped the “mother country” build wealth.'],
+
+ ['roa','Who sponsored (paid for and organized) the Roanoke colony?','Sir Walter Raleigh','John Smith','King James I','John Winthrop','Queen Elizabeth I gave Raleigh a charter, and he organized the Roanoke voyages.'],
+ ['roa','Why is Roanoke called “the Lost Colony”?','The colonists disappeared and no one knows for sure what happened to them','The ships got lost and never reached America','It was the first colony Spain captured','It was hidden on a map so Spain could not find it','When John White returned in 1590, every colonist was gone.'],
+ ['roa','Who was Virginia Dare?','The first English child born in the Americas','The leader of the Roanoke colony','A Powhatan princess who helped Jamestown','The ship that carried colonists to Roanoke','She was born in 1587 at Roanoke; she was John White’s granddaughter.'],
+ ['roa','Why did John White take three years to return to Roanoke with supplies?','England was at war with Spain, and every ship was needed to fight the Spanish Armada','He got lost at sea for three years','The colonists told him not to come back','He decided to explore Asia first','The war with Spain (the Armada sailed in 1588) kept ships in England.'],
+ ['roa','What clue did John White find when he returned to Roanoke in 1590?','The word “CROATOAN” carved on a post','A letter explaining where everyone went','A map to a new settlement','The colonists’ ship hidden in the woods','Croatoan was a nearby island and the name of a friendly Native group, but White could not search there.'],
+ ['roa','Which of these is a theory historians have about what happened to the Roanoke colonists?','They joined or moved in with a nearby Native American group','They sailed back to England without telling anyone','They founded the town of Boston','They were the first settlers of Jamestown','Many historians think some colonists lived with the Croatoan (Hatteras) people; others may have died from hunger or conflict.'],
+ ['roa','Roanoke Island is in what is now which state?','North Carolina','Massachusetts','Virginia','Georgia','Roanoke Island is on the Outer Banks of North Carolina.'],
+
+ ['jam','Jamestown, founded in 1607, is important because it was…','The first permanent English settlement in North America','The first Spanish settlement in North America','The colony founded by the Pilgrims','The first colony to declare independence','Roanoke failed; Jamestown lasted. That makes it the first permanent English settlement.'],
+ ['jam','Which problem did the Jamestown settlers face because of where they built their fort?','A swampy site with mosquitoes, disease and bad drinking water','Freezing snow all year','No rivers for ships to reach them','Mountains that blocked all farming','The marshy land near the James River bred mosquitoes and the water was salty and dirty.'],
+ ['jam','Many early Jamestown settlers were “gentlemen.” Why was this a problem?','They were not used to hard work like farming and building, and many searched for gold instead','They refused to trade with anyone','They wanted to return to Spain','They were too busy writing laws','Without enough farmers and workers, the colony did not grow enough food.'],
+ ['jam','Captain John Smith made a famous rule. What was it?','“He who does not work shall not eat”','“All land belongs to the king”','“No one may trade with Native Americans”','“Every family gets 50 acres”','Smith’s rule forced everyone to work, which helped Jamestown survive.'],
+ ['jam','What was the “Starving Time”?','The winter of 1609–1610, when most Jamestown colonists died of hunger and disease','The first winter at Plymouth','A fasting holiday the Puritans celebrated','A drought in England that pushed people to America','The population fell from about 500 to about 60 during that winter.'],
+ ['jam','How did John Rolfe help save Jamestown?','He grew a sweeter kind of tobacco that sold for a lot of money in England','He discovered a gold mine','He built a stronger fort','He led the colonists back to England','Tobacco became Virginia’s cash crop and made the colony profitable.'],
+ ['jam','What was the House of Burgesses, started in 1619?','The first elected lawmaking assembly in the English colonies','A large house where the governor lived','A church built in Jamestown','The ship that brought new settlers','It was an early step toward self-government in America.'],
+ ['jam','Also in 1619, the first recorded Africans arrived in Virginia. Why is this an important event?','It marks the beginning of a system of forced labor and slavery in the English colonies','It ended the need for workers in Virginia','It was when Virginia became a free state','It was when Jamestown was abandoned','Growing tobacco took a lot of labor; planters came to rely on enslaved Africans.'],
+ ['jam','An indentured servant was someone who…','Agreed to work for several years in exchange for the cost of the trip to America','Owned a large tobacco farm','Was elected to the House of Burgesses','Was a sailor on the Virginia Company ships','After 4–7 years of work, an indentured servant became free.'],
+ ['jam','The headright system gave land to people who…','Paid for their own or someone else’s trip to Virginia','Fought in the Starving Time','Married a Native American','Discovered gold','Each “head” brought over earned 50 acres, which helped bring more workers to Virginia.'],
+
+ ['ply','The Pilgrims were Separatists. What did they want?','To separate completely from the Church of England','To separate Virginia from England','To make the Church of England more Catholic','To separate from Spain','The Pilgrims believed the Church of England could not be fixed, so they left it.'],
+ ['ply','Before sailing to America, where did the Pilgrims live for about 12 years?','Leiden, in the Netherlands','Jamestown, Virginia','Paris, France','Roanoke Island','They had religious freedom in the Netherlands but worried their children were losing their English ways.'],
+ ['ply','In what year did the Mayflower arrive in America?','1620','1607','1492','1776','The Mayflower reached Cape Cod in November 1620.'],
+ ['ply','Why did the Pilgrims write the Mayflower Compact?','They landed outside the area of their charter, so they agreed to make and follow their own fair laws','To claim land from the Wampanoag','To declare war on Spain','To list the cargo on the ship','With no charter for that land, they needed an agreement to govern themselves.'],
+ ['ply','Why is the Mayflower Compact important in American history?','It was an early example of self-government and rule by agreement of the people','It ended slavery in the colonies','It was the first treaty with a Native nation','It created the Church of England','The idea that people agree to make laws together later shaped American government.'],
+ ['ply','Who was Squanto (Tisquantum)?','A Patuxet man who spoke English and taught the Pilgrims to plant corn and fish','The governor of Plymouth','The captain of the Mayflower','A Powhatan chief in Virginia','Squanto had been kidnapped to Europe years earlier, which is how he learned English.'],
+ ['ply','Massasoit was the leader of which Native nation that made a peace treaty with Plymouth in 1621?','The Wampanoag','The Powhatan','The Aztec','The Iroquois','The treaty lasted about 50 years.'],
+ ['ply','What happened to the Pilgrims during their first winter in Plymouth?','About half of them died from cold, hunger and sickness','They all moved to Jamestown','They built a large city of stone houses','They found gold and returned to England','Of about 100 passengers, roughly half died that first winter.'],
+ ['ply','Who was the longtime governor of Plymouth who wrote a history of the colony?','William Bradford','John Smith','John Rolfe','Roger Williams','Bradford’s book “Of Plymouth Plantation” tells much of what we know about the Pilgrims.'],
+
+ ['mab','How were the Puritans different from the Pilgrims?','Puritans wanted to purify (reform) the Church of England, not leave it','Puritans wanted to leave all religion behind','Puritans came for gold, not religion','Puritans were Spanish, not English','Pilgrims separated from the church; Puritans hoped to fix it from within.'],
+ ['mab','Who led the Puritans to Massachusetts Bay in 1630?','John Winthrop','William Bradford','John White','Powhatan','Winthrop served as governor for many years.'],
+ ['mab','John Winthrop said the colony should be “a city upon a hill.” What did he mean?','The colony should be a good example that the whole world would watch','The town must be built on the tallest hill','The colony should be hidden from Spain','Only rich people could live in the city','He wanted the colony to be a model of a faithful community.'],
+ ['mab','What was the Great Migration?','When about 20,000 Puritans moved to New England in the 1630s','When the Pilgrims left the Netherlands','When Jamestown colonists moved inland','When Native Americans moved west','This rapid growth made Massachusetts Bay the largest New England colony.'],
+ ['mab','Why did the Puritans care so much about education?','They wanted everyone to be able to read the Bible','They wanted to train sailors','The king required it','They wanted to teach Native Americans to speak Spanish','Massachusetts passed early school laws and founded Harvard in 1636.'],
+ ['mab','How did New England towns make decisions about local issues?','At town meetings where men of the church could speak and vote','By letting the king decide everything','By a vote of all the ship captains','By asking Spain for advice','Town meetings were another early form of self-government.'],
+ ['mab','Why was Roger Williams banished from Massachusetts Bay?','He believed the government should not control religion and that colonists should pay Native Americans for land','He stole the colony’s gold','He tried to make Massachusetts part of Virginia','He refused to go to school','Williams founded Providence, Rhode Island, where people could worship freely.'],
+ ['mab','Anne Hutchinson was banished from Massachusetts because she…','Held religious meetings and questioned Puritan leaders','Started a tobacco farm','Sided with Spain','Wrote the Mayflower Compact','Puritan leaders did not allow challenges to their authority, especially from a woman at that time.'],
+ ['mab','Which colony did Thomas Hooker help found after leaving Massachusetts?','Connecticut','Virginia','Rhode Island','New York','Connecticut’s Fundamental Orders (1639) is often called one of the first written constitutions.'],
+
+ ['nat','Who led the Powhatan Confederacy when the English arrived at Jamestown?','Chief Powhatan (Wahunsenacah)','Massasoit','Squanto','Metacom','He led about 30 Algonquian-speaking groups in the region.'],
+ ['nat','How did Pocahontas’s marriage to John Rolfe in 1614 affect Jamestown?','It brought a period of peace between the English and the Powhatan','It started a war with the Powhatan','It caused the colony to move to Plymouth','It ended the tobacco trade','The peace lasted until after Pocahontas and Powhatan died.'],
+ ['nat','What caused the greatest number of deaths among Native Americans after Europeans arrived?','Diseases like smallpox that Native people had no immunity to','Wars with Spain','Starvation from the Starving Time','Cold winters','Epidemics killed a huge share of Native people, sometimes before colonists even arrived in an area.'],
+ ['nat','Why did conflict grow between colonists and Native Americans over land?','Colonists kept taking more land, and the two groups had different ideas about owning it','Native Americans wanted to move to England','Colonists refused to farm','There was plenty of land for everyone, so there was no conflict','Many Native nations saw land as shared for use; colonists saw it as property to fence and own.'],
+ ['nat','What did Native Americans teach many early colonists?','How to grow crops like corn, beans and squash','How to build ships','How to mine gold','How to read','Native farming knowledge helped colonies like Plymouth survive.'],
+ ['nat','King Philip’s War (1675–1676) was led by Metacom. Who was he?','The son of Massasoit, leader of the Wampanoag','The king of England','A Puritan minister','The governor of Virginia','Colonists called him “King Philip.” The war was one of the deadliest in colonial history.'],
+ ['nat','What was traded between Native Americans and colonists in the early years?','Native furs and food for European metal tools, cloth and kettles','Gold for tobacco','Ships for horses','Land for Bibles only','Trade helped both sides at first and made colonists depend on Native food.'],
+ ['nat','Which statement best compares Jamestown and Plymouth?','Jamestown was founded mainly to make money; Plymouth was founded mainly for religious freedom','Both were founded mainly to find gold','Both were founded by Puritans','Plymouth came first and Jamestown second','Jamestown (1607) was a business venture; Plymouth (1620) was a religious community.'],
+ ['nat','Put these in order from earliest to latest: Jamestown founded, Roanoke colony, Mayflower Compact, Massachusetts Bay founded.','Roanoke → Jamestown → Mayflower Compact → Massachusetts Bay','Jamestown → Roanoke → Massachusetts Bay → Mayflower Compact','Mayflower Compact → Roanoke → Jamestown → Massachusetts Bay','Roanoke → Mayflower Compact → Jamestown → Massachusetts Bay','1587 → 1607 → 1620 → 1630.']
+];
+
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const TP=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const L='ABCD';
+
+function makeQ(idx){
+ const [topic,q,right,...rest]=BANK[idx];const explain=rest.pop();
+ const opts=shuffle([right,...rest]);
+ return{idx,topic,q,opts,ans:opts.indexOf(right),explain};
+}
+function makeSet(plan){
+ const qs=[];
+ plan.forEach(([id,n])=>{
+  const pool=shuffle(BANK.map((b,i)=>[b,i]).filter(([b])=>b[0]===id).map(([,i])=>i));
+  pool.slice(0,n).forEach(i=>qs.push(makeQ(i)));
+ });
+ return qs;
+}
+
+let S={screen:'home'};
+const LS='mc-histprep-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}};
+const save=h=>{try{localStorage.setItem(LS,JSON.stringify(h))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+function start(mode,ids){
+ const plan=mode==='full'?TOPICS.map(t=>[t.id,3]):ids.map(id=>[id,ids.length===1?6:4]);
+ S={screen:'quiz',mode,title:mode==='full'?'Practice quiz':ids.length===1?TP[ids[0]].name:'Focus practice',qs:makeSet(plan),i:0,res:[],sel:null,checked:false};
+ render();scrollTo(0,0);
+}
+function status(c,t){if(!t)return['New','t-new'];const p=c/t;return p>=.8?['Got it','t-ok']:p>=.6?['Almost','t-warn']:['Needs work','t-bad']}
+
+function home(){
+ const h=load();
+ const sk=TOPICS.map(s=>{const r=h[s.id];const [l,c]=status(r?.c,r?.t);return`<div class="sk"><div class="row" style="justify-content:space-between"><b>${s.name}</b><span class="tag ${c}">${l}${r?` · ${r.c}/${r.t}`:''}</span></div><button class="btn alt" data-p="${s.id}">Practice this</button></div>`}).join('');
+ const weak=TOPICS.filter(s=>h[s.id]&&h[s.id].c/h[s.id].t<.8).map(s=>s.id);
+ return`<div class="card"><h2 style="font-size:28px">Ready to practice?</h2>
+ <p style="margin:8px 0 16px">18 questions on Roanoke, Jamestown, Plymouth, Massachusetts Bay, Native peoples and why England started colonies. You’ll get feedback after each one and a report showing which topics you’ve got and which need more work.</p>
+ <div class="row"><button class="btn" id="go">Start practice quiz (18 questions)</button>${weak.length?`<button class="btn coral" id="weak">Practice my weak topics (${weak.length})</button>`:''}</div>
+ <details><summary>Quick review before you start</summary><div class="tips">${TOPICS.map(s=>`<div><b>${s.name}</b><br>${s.tip}</div>`).join('')}</div></details></div>
+ <div class="card"><h2 style="font-size:24px">Topics</h2><p class="note">Badges show the most recent result for each topic on this device.</p><div class="skills">${sk}</div></div>`;
+}
+
+function quiz(){
+ const q=S.qs[S.i],n=S.qs.length,c=S.checked,ok=c&&S.sel===q.ans;
+ const opts=q.opts.map((o,k)=>{let cl='opt';if(c){if(k===q.ans)cl+=' right';else if(k===S.sel)cl+=' wrong'}else if(k===S.sel)cl+=' sel';return`<button class="${cl}" data-o="${k}" ${c?'disabled':''} aria-pressed="${k===S.sel}"><b>${L[k]}</b><span>${o}</span></button>`}).join('');
+ return`<div class="card"><div class="meta"><span>${S.title} · Question ${S.i+1} of ${n}</span><span>${TP[q.topic].name}</span></div>
+ <div class="prog"><i style="width:${(S.i+(c?1:0))/n*100}%"></i></div>
+ <p class="q" style="font-weight:700">${q.q}</p><div class="opts">${opts}</div>
+ <div class="err" id="err"></div>
+ ${c?`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?pick(['Correct!','Nice work!','You got it!','Exactly right!']):'Not quite'}</h3>${ok?'':`<p><b>Correct answer:</b> ${q.opts[q.ans]}</p>`}<p>${q.explain}</p></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="nx">${S.i+1<n?'Next question →':'See my results'}</button></div>`
+ :`<div class="row"><button class="btn" id="ck">Check answer</button></div><p class="note">Tip: you can also press A, B, C or D, then Enter.</p>`}
+ </div><button class="btn alt" id="quit" style="min-height:44px">Quit to home</button>`;
+}
+
+function results(){
+ const by={};TOPICS.forEach(s=>by[s.id]={c:0,t:0});
+ S.res.forEach((r,k)=>{const id=S.qs[k].topic;by[id].t++;if(r)by[id].c++});
+ const tot=S.res.filter(Boolean).length,n=S.res.length,pct=Math.round(tot/n*100);
+ const used=TOPICS.filter(s=>by[s.id].t);
+ const weak=used.filter(s=>by[s.id].c/by[s.id].t<.8);
+ const ready=pct>=90&&used.every(s=>by[s.id].c/by[s.id].t>=.6);
+ const verdict=ready?'Ready for the quiz!':pct>=75?'Almost there — practice the topics marked below':'Keep practicing — focus on the topics marked below';
+ const h=load();used.forEach(s=>h[s.id]=by[s.id]);save(h);
+ S.weakIds=weak.map(s=>s.id);
+ const missed=S.qs.map((q,k)=>[q,k]).filter(([,k])=>!S.res[k]);
+ S.summary={day:new Date().toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),title:S.title,score:tot,total:n,pct,ready,skills:Object.fromEntries(used.map(s=>[s.id,by[s.id]])),
+  missed:missed.map(([q,k])=>({q:q.q,given:q.opts[S.picks[k]],correct:q.opts[q.ans]}))};
+ const rows=used.map(s=>{const b=by[s.id],p=b.c/b.t,[l,c]=status(b.c,b.t);const col=p>=.8?'var(--ok)':p>=.6?'var(--warn)':'var(--bad)';return`<div class="srow"><div><b>${s.name}</b><br><span class="note">${b.c} of ${b.t} correct</span></div><div class="bar"><i style="width:${p*100}%;background:${col}"></i></div><span class="tag ${c}" style="justify-self:end">${l}</span></div>`}).join('');
+ return`<div class="card"><div class="score"><div class="ring">${tot}<small>/${n}</small></div><div><div class="verdict" style="color:${ready?'var(--ok)':pct>=75?'var(--warn)':'var(--bad)'}">${verdict}</div><p class="note" style="font-size:16px">${pct}% correct. ${ready?'Every topic is solid. Try one more shuffled quiz to be sure!':'To be quiz-ready: score 90% or better with no topic marked “Needs work”.'}</p></div></div>
+ <div class="row" style="margin-top:16px">${weak.length?`<button class="btn coral" id="weak2">Practice ${weak.length===1?'this topic':'these '+weak.length+' topics'}</button>`:''}<button class="btn" id="go">New ${S.mode==='full'?'practice quiz':'full quiz'}</button><button class="btn alt" id="home">Home</button></div>
+ <div class="row" style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><button class="btn alt" id="copy">Copy results for Dad</button><span class="note" style="font-size:15px">Tap it, then paste into a text to Dad.</span></div></div>
+ <div class="card"><h2 style="font-size:24px">Topic report</h2>${rows}</div>
+ ${missed.length?`<div class="card"><h2 style="font-size:24px">Review missed questions</h2>${missed.map(([q,k])=>`<div class="miss"><span class="tag t-bad">${TP[q.topic].name}</span><p style="margin:8px 0 4px;font-weight:700">${q.q}</p><p style="margin:6px 0">You answered: <b>${q.opts[S.picks[k]]}</b><br>Correct: <b style="color:var(--ok)">${q.opts[q.ans]}</b></p><p class="note" style="font-size:15px">${q.explain}</p></div>`).join('')}</div>`:''}`;
+}
+function summaryText(a){
+ const lines=[`History quiz prep (English colonies) — ${a.day}`,`${a.title}: ${a.score}/${a.total} (${a.pct}%)${a.ready?' — READY':''}`];
+ TOPICS.forEach(s=>{const b=a.skills[s.id];if(b)lines.push(`• ${s.name}: ${b.c}/${b.t}`)});
+ if(a.missed.length){lines.push('Missed:');a.missed.forEach(m=>lines.push(`- ${m.q} | answered: ${m.given} | correct: ${m.correct}`))}
+ return lines.join('\n');
+}
+
+function render(){
+ $('#app').innerHTML=S.screen==='home'?home():S.screen==='quiz'?quiz():results();
+ bind();
+ if(S.screen==='results'&&!S.reported){S.reported=true;const a=S.summary;report({quizId:'history-colonies',quizTitle:'History — Early English colonies',dateISO:new Date().toISOString(),score:a.score,total:a.total,perTopic:Object.fromEntries(Object.entries(a.skills).map(([k,v])=>[TP[k].name,{correct:v.c,total:v.t}])),missed:a.missed.map(x=>({question:x.q,chosen:x.given,correct:x.correct,topic:''}))})}
+}
+function check(){
+ if(S.sel==null){$('#err').textContent='Pick an answer first.';return}
+ const q=S.qs[S.i];S.checked=true;S.res[S.i]=S.sel===q.ans;(S.picks=S.picks||[])[S.i]=S.sel;render();
+}
+function next(){S.i++;S.sel=null;S.checked=false;if(S.i>=S.qs.length)S.screen='results';render();scrollTo(0,0)}
+function bind(){
+ $('#go')?.addEventListener('click',()=>start('full'));
+ $('#home')?.addEventListener('click',()=>{S={screen:'home'};render();scrollTo(0,0)});
+ $('#quit')?.addEventListener('click',()=>{S={screen:'home'};render()});
+ $('#weak')?.addEventListener('click',()=>{const h=load();start('focus',TOPICS.filter(s=>h[s.id]&&h[s.id].c/h[s.id].t<.8).map(s=>s.id))});
+ $('#weak2')?.addEventListener('click',()=>start('focus',S.weakIds));
+ $('#copy')?.addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(summaryText(S.summary));b.textContent='Copied! Paste it in a text to Dad'}catch(e){b.textContent='Couldn’t copy — show Dad this screen'}});
+ document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>start('focus',[b.dataset.p])));
+ document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{S.sel=+b.dataset.o;render();$(`[data-o="${S.sel}"]`)?.focus()}));
+ $('#ck')?.addEventListener('click',check);
+ $('#nx')?.addEventListener('click',next);
+ $('#nx')?.focus();
+}
+addEventListener('keydown',e=>{
+ if(S.screen!=='quiz'||e.target.tagName==='INPUT')return;
+ const k=e.key.toUpperCase();
+ if(!S.checked&&L.includes(k)&&k.length===1){S.sel=L.indexOf(k);render();}
+ else if(e.key==='Enter'&&!S.checked&&e.target.id!=='ck'&&!e.target.dataset?.o){e.preventDefault();check()}
+});
+const boot=d=>{if(d&&d.screen)S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
