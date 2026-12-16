@@ -7,5 +7,5 @@
 // private Google Sheet. Leave it empty ("") to disable reporting —
 // quizzes work exactly the same, results just stay on this device.
 window.MAC_PRACTICE_CONFIG = {
-  resultsEndpoint: ""
+  resultsEndpoint: "https://script.google.com/macros/s/AKfycbwgP3VWYxf7NH4ngKV_XSzCGz3gE8i75KmXUW2lD7ps_9nDOCRS2lvDVQ4tT_JX-fES/exec"
 };
